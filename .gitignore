@@ -1,0 +1,8 @@
+target/
+*.class
+.idea/
+*.iml
+nbproject/private/
+nb-configuration.xml
+nbactions.xml
+.DS_Store
