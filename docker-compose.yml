@@ -1,0 +1,27 @@
+# Starts the MySQL database for HelpBridge.
+#   docker compose up -d      start (first start also creates tables and demo data)
+#   docker compose down       stop
+#   docker compose down -v    stop AND delete all data (next start re-creates demo data)
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: helpbridge-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: helpbridge
+      MYSQL_USER: helpbridge
+      MYSQL_PASSWORD: helpbridge123
+    ports:
+      - "3307:3306"      # host port 3307 avoids clashing with any MySQL already installed on your Mac
+    volumes:
+      - helpbridge-data:/var/lib/mysql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot123"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  helpbridge-data:
