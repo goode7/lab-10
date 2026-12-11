@@ -1,0 +1,36 @@
+flowchart LR
+    EMP(["👤 Employee"])
+    CA(["👤 Client IT Admin"])
+    SM(["👤 Service Desk Manager"])
+    TEC(["👤 Technician"])
+
+    subgraph NW["Northwind Retail Inc. (client enterprise)"]
+        UC1([Submit support request])
+        UC2([Track / cancel my requests])
+        UC3([Confirm fix or reopen])
+        UC4([Triage support queue])
+        UC5([Resolve internally / reject])
+        UC6([Escalate to service provider])
+        UC7([Approve or deny parts cost])
+        UC8([Manage assets - CRUD])
+        UC9([Manage users - CRUD])
+        UC10([Manage departments - CRUD])
+    end
+    subgraph TS["TechServe IT Solutions (provider enterprise)"]
+        UC11([Review incoming service requests])
+        UC12([Assign technician / return to client])
+        UC13([Manage technicians & teams - CRUD])
+        UC14([Accept / decline assignment])
+        UC15([Start work & mark resolved])
+        UC16([Request parts approval])
+    end
+    UC0([Log in / edit profile / change password])
+
+    EMP --- UC1 & UC2 & UC3
+    CA --- UC4 & UC5 & UC6 & UC7 & UC8 & UC9 & UC10
+    SM --- UC11 & UC12 & UC13
+    TEC --- UC14 & UC15 & UC16
+    EMP & CA & SM & TEC --- UC0
+    UC6 -. "work request<br/>crosses enterprises" .-> UC11
+    UC16 -. "work request<br/>crosses enterprises" .-> UC7
+    UC15 -. "work request<br/>crosses enterprises" .-> UC3

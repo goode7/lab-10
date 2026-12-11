@@ -1,0 +1,26 @@
+sequenceDiagram
+    autonumber
+    actor E as Employee (Northwind)
+    actor A as Client IT Admin (Northwind)
+    actor M as Service Manager (TechServe)
+    actor T as Technician (TechServe)
+    E->>A: SUPPORT request (PENDING)
+    alt simple problem
+        A-->>E: resolve internally (RESOLVED) or reject
+    else needs the provider
+        A->>M: SERVICE request (OPEN)  [crosses enterprises]
+        Note over A: support → ESCALATED
+        M->>T: ASSIGNMENT request (ASSIGNED)
+        T-->>M: accept (ACCEPTED) → start work (IN_PROGRESS)
+        opt part must be bought
+            T->>A: PARTS_APPROVAL request (PENDING)  [crosses enterprises]
+            A-->>T: APPROVED / DENIED
+        end
+        T->>E: CONFIRMATION request (PENDING)  [crosses enterprises]
+        Note over T: assignment COMPLETED, service RESOLVED
+        alt fixed
+            E-->>T: CONFIRMED → service + support CLOSED
+        else still broken
+            E-->>T: REOPENED → work IN_PROGRESS again
+        end
+    end
