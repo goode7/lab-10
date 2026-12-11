@@ -1,0 +1,67 @@
+erDiagram
+    direction LR
+    ENTERPRISE ||--o{ ORGANIZATION : has
+    ENTERPRISE ||--o{ ASSET : owns
+    ORGANIZATION ||--o{ USER_ACCOUNT : employs
+    USER_ACCOUNT |o--o{ ASSET : "assigned to"
+    USER_ACCOUNT ||--o{ WORK_REQUEST : sends
+    USER_ACCOUNT |o--o{ WORK_REQUEST : handles
+    ORGANIZATION ||--o{ WORK_REQUEST : receives
+    WORK_REQUEST |o--o{ WORK_REQUEST : "parent of"
+    ASSET |o--o{ WORK_REQUEST : about
+    WORK_REQUEST ||--o{ REQUEST_HISTORY : logs
+    USER_ACCOUNT |o--o{ REQUEST_HISTORY : performs
+    ENTERPRISE {
+        int enterprise_id PK
+        varchar name UK
+        varchar type "CLIENT or PROVIDER"
+        varchar city
+    }
+    ORGANIZATION {
+        int organization_id PK
+        int enterprise_id FK
+        varchar name
+        varchar org_type
+    }
+    USER_ACCOUNT {
+        int user_id PK
+        varchar username UK
+        char password_hash
+        varchar salt
+        varchar full_name
+        varchar email
+        varchar role
+        int organization_id FK
+        boolean active
+    }
+    ASSET {
+        int asset_id PK
+        varchar asset_tag UK
+        varchar name
+        varchar category
+        varchar status
+        int assigned_to FK
+        int enterprise_id FK
+        date purchase_date
+    }
+    WORK_REQUEST {
+        int request_id PK
+        varchar request_type
+        varchar title
+        varchar status
+        varchar priority
+        int sender_id FK
+        int receiver_id FK
+        int receiver_org_id FK
+        int parent_id FK
+        int asset_id FK
+        decimal estimated_cost
+        timestamp resolved_at
+    }
+    REQUEST_HISTORY {
+        int history_id PK
+        int request_id FK
+        int user_id FK
+        varchar action
+        varchar note
+    }

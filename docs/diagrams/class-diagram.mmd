@@ -1,0 +1,145 @@
+classDiagram
+    direction TB
+    class Badge {
+        <<interface>>
+        +label() String
+        +color() Color
+    }
+    class WorkRequest {
+        <<abstract>>
+        -int id
+        -String title
+        -RequestStatus status
+        -Priority priority
+        -int senderId
+        -Integer receiverId
+        -int receiverOrgId
+        -Integer parentId
+        +getType()* RequestType
+        +initialStatus()* RequestStatus
+        #transitions()* Map~RequestStatus, Set~RequestStatus~~
+        +canMoveTo(RequestStatus) boolean
+        +moveTo(RequestStatus) void
+        +isFinished() boolean
+    }
+    class SupportRequest
+    class ServiceRequest
+    class AssignmentRequest
+    class PartsApprovalRequest {
+        -BigDecimal estimatedCost
+    }
+    class ConfirmationRequest
+    WorkRequest <|-- SupportRequest
+    WorkRequest <|-- ServiceRequest
+    WorkRequest <|-- AssignmentRequest
+    WorkRequest <|-- PartsApprovalRequest
+    WorkRequest <|-- ConfirmationRequest
+    class WorkRequestFactory {
+        +create(RequestType)$ WorkRequest
+    }
+    WorkRequestFactory ..> WorkRequest : creates
+
+    class Enterprise {
+        -int id
+        -String name
+        -EnterpriseType type
+    }
+    class Organization {
+        -int id
+        -String name
+        -OrgType type
+        -int enterpriseId
+    }
+    class UserAccount {
+        -int id
+        -String username
+        -String fullName
+        -Role role
+        -int organizationId
+        -boolean active
+    }
+    class Asset {
+        -String assetTag
+        -AssetCategory category
+        -AssetStatus status
+        -Integer assignedTo
+    }
+    Enterprise "1" *-- "many" Organization
+    Organization "1" o-- "many" UserAccount
+    Enterprise "1" *-- "many" Asset
+    UserAccount "1" --> "many" WorkRequest : sends
+    Organization "1" --> "many" WorkRequest : receives
+    WorkRequest "1" --> "0..many" WorkRequest : parent of
+    Asset "0..1" <-- WorkRequest : about
+
+    class Role {
+        <<enumeration>>
+        EMPLOYEE
+        CLIENT_ADMIN
+        SERVICE_MANAGER
+        TECHNICIAN
+        +isAdmin() boolean
+    }
+    class RequestStatus {
+        <<enumeration>>
+    }
+    class Priority {
+        <<enumeration>>
+    }
+    Badge <|.. RequestStatus
+    Badge <|.. Priority
+    UserAccount --> Role
+
+    class CrudDao~T~ {
+        <<interface>>
+        +findAll() List~T~
+        +findById(int) Optional~T~
+        +create(T) T
+        +update(T) void
+        +delete(int) void
+    }
+    class UserDao
+    class AssetDao
+    class OrganizationDao
+    class WorkRequestDao
+    class EnterpriseDao
+    CrudDao <|.. UserDao
+    CrudDao <|.. AssetDao
+    CrudDao <|.. OrganizationDao
+    CrudDao <|.. EnterpriseDao
+    class Database {
+        <<singleton>>
+        +get()$ Database
+        +query(SqlWork) T
+        +inTransaction(SqlWork) T
+    }
+    WorkRequestDao ..> Database
+    class WorkflowService {
+        +submitSupportRequest()
+        +escalate()
+        +assignTechnician()
+        +requestPartsApproval()
+        +markResolved()
+        +confirmResolution()
+    }
+    WorkflowService --> WorkRequestDao
+    WorkflowService --> WorkRequestFactory
+
+    class WorkArea {
+        <<abstract>>
+        #UserAccount user
+        +refreshAll()
+    }
+    class EmployeeWorkArea
+    class ClientAdminWorkArea
+    class ServiceManagerWorkArea
+    class TechnicianWorkArea
+    WorkArea <|-- EmployeeWorkArea
+    WorkArea <|-- ClientAdminWorkArea
+    WorkArea <|-- ServiceManagerWorkArea
+    WorkArea <|-- TechnicianWorkArea
+    class WorkAreaFactory {
+        +create(UserAccount, Runnable)$ WorkArea
+    }
+    WorkAreaFactory ..> WorkArea : creates
+    WorkArea --> WorkflowService
