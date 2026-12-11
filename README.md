@@ -167,27 +167,143 @@ ui (Swing)  →  service (business rules, permissions, transactions)  →  dao (
 
 ## 6. Screenshots
 
-All screenshots are in [`docs/screenshots`](docs/screenshots).
-
 ### Application screens (`docs/screenshots/app/`)
-| File | Screen |
-|---|---|
-| `01-login.png` | Login |
-| `02-employee-requests.png` · `03-employee-new-request.png` · `04-employee-confirm.png` · `05-employee-equipment.png` | Employee |
-| `06-admin-dashboard.png` · `07-admin-support-queue.png` · `08-admin-escalate.png` · `09-admin-escalated.png` · `10-admin-parts.png` | Client IT Admin, workflow |
-| `11-admin-assets.png` · `12-admin-users.png` · `13-admin-user-dialog.png` · `14-admin-departments.png` | Client IT Admin, CRUD |
-| `15-manager-dashboard.png` · `16-manager-incoming.png` · `17-manager-assign.png` · `18-manager-technicians.png` · `19-manager-teams.png` | Service Desk Manager |
-| `20-tech-assignments.png` · `21-tech-parts-dialog.png` · `22-request-details.png` · `23-profile.png` · `24-validation-error.png` | Technician and shared screens |
+
+**Login screen**
+
+![Login screen](docs/screenshots/app/01-login.png)
+
+**Employee: my support requests**
+
+![Employee: my support requests](docs/screenshots/app/02-employee-my-requests.png)
+
+**Employee: form validation (empty title)**
+
+![Employee: form validation (empty title)](docs/screenshots/app/03-employee-validation-error.png)
+
+**Employee: new support request**
+
+![Employee: new support request](docs/screenshots/app/04-employee-new-request.png)
+
+**Employee: confirm fixes**
+
+![Employee: confirm fixes](docs/screenshots/app/05-employee-confirm-fixes.png)
+
+**Employee: my equipment**
+
+![Employee: my equipment](docs/screenshots/app/06-employee-my-equipment.png)
+
+**Client IT Admin: dashboard**
+
+![Client IT Admin: dashboard](docs/screenshots/app/07-admin-dashboard.png)
+
+**Client IT Admin: support queue**
+
+![Client IT Admin: support queue](docs/screenshots/app/08-admin-support-queue.png)
+
+**Client IT Admin: escalate to provider (cross-enterprise)**
+
+![Client IT Admin: escalate to provider (cross-enterprise)](docs/screenshots/app/09-admin-escalate-dialog.png)
+
+**Client IT Admin: escalated service requests**
+
+![Client IT Admin: escalated service requests](docs/screenshots/app/10-admin-escalated-to-providers.png)
+
+**Client IT Admin: parts approvals**
+
+![Client IT Admin: parts approvals](docs/screenshots/app/11-admin-parts-approvals.png)
+
+**Client IT Admin: assets (CRUD)**
+
+![Client IT Admin: assets (CRUD)](docs/screenshots/app/12-admin-assets.png)
+
+**Client IT Admin: users (CRUD)**
+
+![Client IT Admin: users (CRUD)](docs/screenshots/app/13-admin-users.png)
+
+**Client IT Admin: add user dialog**
+
+![Client IT Admin: add user dialog](docs/screenshots/app/14-admin-add-user-dialog.png)
+
+**Client IT Admin: departments (CRUD)**
+
+![Client IT Admin: departments (CRUD)](docs/screenshots/app/15-admin-departments.png)
+
+**Service Desk Manager: dashboard**
+
+![Service Desk Manager: dashboard](docs/screenshots/app/16-manager-dashboard.png)
+
+**Service Desk Manager: incoming service requests**
+
+![Service Desk Manager: incoming service requests](docs/screenshots/app/17-manager-incoming-requests.png)
+
+**Service Desk Manager: assign technician**
+
+![Service Desk Manager: assign technician](docs/screenshots/app/18-manager-assign-dialog.png)
+
+**Service Desk Manager: assignments**
+
+![Service Desk Manager: assignments](docs/screenshots/app/19-manager-assignments.png)
+
+**Service Desk Manager: technicians (CRUD)**
+
+![Service Desk Manager: technicians (CRUD)](docs/screenshots/app/20-manager-technicians.png)
+
+**Service Desk Manager: teams (CRUD)**
+
+![Service Desk Manager: teams (CRUD)](docs/screenshots/app/21-manager-teams.png)
+
+**Technician: my assignments**
+
+![Technician: my assignments](docs/screenshots/app/22-tech-my-assignments.png)
+
+**Technician: request parts approval (cross-enterprise)**
+
+![Technician: request parts approval (cross-enterprise)](docs/screenshots/app/23-tech-request-parts-dialog.png)
+
+**Technician: my parts requests**
+
+![Technician: my parts requests](docs/screenshots/app/24-tech-my-parts-requests.png)
+
+**Request details: full work-request chain across both enterprises**
+
+![Request details: full work-request chain across both enterprises](docs/screenshots/app/25-tech-request-details.png)
+
+**My profile and change password**
+
+![My profile and change password](docs/screenshots/app/26-tech-my-profile.png)
 
 ### CRUD verified in MySQL Workbench (`docs/screenshots/workbench/`)
-The queries are in [`docs/workbench-queries.sql`](docs/workbench-queries.sql).
-| File | What it shows |
-|---|---|
-| `01-connection.png` | Workbench connected to the Docker MySQL on port 3307 |
-| `02-user-create.png` · `03-user-update.png` · `04-user-delete.png` | User CRUD reflected in `user_account` |
-| `05-asset-create.png` · `06-asset-update.png` · `07-asset-delete.png` | Asset CRUD reflected in `asset` |
-| `08-org-crud.png` | Department / team CRUD in `organization` |
-| `09-work-request-chain.png` · `10-cross-enterprise.png` · `11-history.png` | Work requests, cross-enterprise counts, audit trail |
+
+The query used is in [`docs/workbench-queries.sql`](docs/workbench-queries.sql).
+
+**Workbench connected to the Docker MySQL (127.0.0.1:3307)**
+
+![Workbench connected to the Docker MySQL (127.0.0.1:3307)](docs/screenshots/workbench/01-connection-success.png)
+
+**READ: SELECT on the asset table (7 rows)**
+
+![READ: SELECT on the asset table (7 rows)](docs/screenshots/workbench/02-read-select-assets.png)
+
+**CREATE in the app: asset NW-LT-099 added**
+
+![CREATE in the app: asset NW-LT-099 added](docs/screenshots/workbench/03-create-app-asset-added.png)
+
+**CREATE visible in MySQL: new row NW-LT-099 (8 rows)**
+
+![CREATE visible in MySQL: new row NW-LT-099 (8 rows)](docs/screenshots/workbench/04-create-db-row-inserted.png)
+
+**UPDATE in the app: status changed to In repair**
+
+![UPDATE in the app: status changed to In repair](docs/screenshots/workbench/05-update-app-status-changed.png)
+
+**UPDATE visible in MySQL: status IN_REPAIR**
+
+![UPDATE visible in MySQL: status IN_REPAIR](docs/screenshots/workbench/06-update-db-row-updated.png)
+
+**DELETE visible in MySQL: NW-LT-099 removed (7 rows)**
+
+![DELETE visible in MySQL: NW-LT-099 removed (7 rows)](docs/screenshots/workbench/07-delete-db-row-removed.png)
 
 ## 7. Project structure
 ```
